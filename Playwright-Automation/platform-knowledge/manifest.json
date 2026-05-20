@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-04-22T00:00:00Z",
+  "description": "Manifest file tracking all platform knowledge files. This file is automatically updated when new platform knowledge files are created.",
+  "brandstore-studio": [
+    "davinci-commerce-products/brandstore-studio/overview.md",
+    "davinci-commerce-products/brandstore-studio/account-management.md",
+    "davinci-commerce-products/brandstore-studio/brandstore-creation-wizard.md",
+    "davinci-commerce-products/brandstore-studio/tools-and-ui.md",
+    "davinci-commerce-products/brandstore-studio/branding-and-identity.md",
+    "davinci-commerce-products/brandstore-studio/knowledge-and-data.md",
+    "davinci-commerce-products/brandstore-studio/publishing-and-launch.md",
+    "davinci-commerce-products/brandstore-studio/analytics.md",
+    "davinci-commerce-products/brandstore-studio/guardrails-and-limitations.md",
+    "davinci-commerce-products/brandstore-studio/faqs.md"
+  ],
+  "features": ["account-navigation.md", "personal-settings.md", "application-overview.md", "organization-structure.md", "template-account.md", "davinci-account.md", "davinci-commerce-ai-focus-areas.md", "creative-master-and-assets.md", "creating-ads-in-template-account.md", "managing-accounts.md", "all-accounts.md", "add-new-account.md", "managing-assets.md", "adding-a-feed.md", "managing-people.md", "ad-creation-asset-mapping-modal.md", "media-channel-creation.md"],
+  "workflows": ["user-authentication-workflow.md", "uyoa-display-template-workflow.md", "rpf-display-template-workflow.md", "hybrid-display-template-workflow.md", "template-creation-workflow.md"],
+  "environments": ["environment-structure.md"],
+  "technical": ["session-management.md", "people-api.md", "api-key-generation.md"],
+  "ui-patterns": ["common-ui-behaviors.md", "dashboard-navigation-patterns.md", "react-select-dropdowns.md", "upload-mode-column-mapping.md", "uyoa-banner-ad-creation-ui.md"],
+  "user-roles": ["user-roles-and-permissions.md"],
+  "environments": [],
+  "known-issues": [],
+  "notes": [
+    "Always check this manifest before creating new platform knowledge files to avoid duplicates",
+    "Update this file automatically when creating new platform knowledge files",
+    "File naming convention: lowercase with hyphens, .md suffix",
+    "Maximum file size: 100KB per file",
+    "If file exceeds 80KB, create new file with incremental naming (e.g., feature-v2.md)"
+  ]
+}
+

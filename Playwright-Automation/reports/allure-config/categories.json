@@ -1,0 +1,116 @@
+[
+  {
+    "name": "Test Results",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"]
+  },
+  {
+    "name": "Browser Issues",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*browser.*|.*timeout.*|.*element.*not.*found.*|.*waiting.*for.*locator.*"
+  },
+  {
+    "name": "Network Issues",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*network.*|.*request.*|.*response.*|.*timeout.*|.*fetch.*failed.*|.*connection.*"
+  },
+  {
+    "name": "Validation Issues",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*validation.*|.*assertion.*|.*expected.*|.*should.*be.*|.*not.*equal.*"
+  },
+  {
+    "name": "Authentication Issues",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*auth.*|.*login.*|.*credential.*|.*session.*|.*unauthorized.*|.*forbidden.*"
+  },
+  {
+    "name": "Test Types - Smoke",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@smoke.*"
+  },
+  {
+    "name": "Test Types - Critical",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@critical.*"
+  },
+  {
+    "name": "Test Types - Regression",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@regression.*"
+  },
+  {
+    "name": "Test Types - Negative",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@negative.*"
+  },
+  {
+    "name": "Test Types - Validation",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@validation.*"
+  },
+  {
+    "name": "Severity - Critical",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@allure\\.severity\\.critical.*"
+  },
+  {
+    "name": "Severity - Normal",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@allure\\.severity\\.normal.*"
+  },
+  {
+    "name": "Severity - Minor",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@allure\\.severity\\.minor.*"
+  },
+  {
+    "name": "Browser - Chromium",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*chromium.*"
+  },
+  {
+    "name": "Browser - Firefox",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*firefox.*"
+  },
+  {
+    "name": "Browser - WebKit",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*webkit.*"
+  },
+  {
+    "name": "Environment - QA1",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*qa1.*"
+  },
+  {
+    "name": "Environment - QA2",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*qa2.*"
+  },
+  {
+    "name": "Environment - QA3",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*qa3.*"
+  },
+  {
+    "name": "Feature Areas - Login",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@login.*|.*login.*feature.*"
+  },
+  {
+    "name": "Feature Areas - People",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@people.*|.*people.*feature.*"
+  },
+  {
+    "name": "Feature Areas - Assets",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@assets.*|.*asset.*feature.*"
+  },
+  {
+    "name": "Feature Areas - Accounts",
+    "matchedStatuses": ["passed", "failed", "skipped", "broken"],
+    "traceRegex": ".*@accounts.*|.*account.*feature.*"
+  }
+]

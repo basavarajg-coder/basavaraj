@@ -1,0 +1,1301 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-26T16:01:03.696Z",
+  "feature": "dashboard",
+  "description": "Learned selectors for dashboard functionality - automatically discovered via discovery utilities",
+  "selectors": {
+    "dashboard.div.root": {
+      "id": "dashboard.div.root",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('#root')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.1": {
+      "id": "dashboard.div.1",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div').nth(1)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.2": {
+      "id": "dashboard.div.2",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div').nth(2)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.help": {
+      "id": "dashboard.div.help",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div:has-text(\"Help\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.sidebarmenu": {
+      "id": "dashboard.div.sidebarmenu",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('#sidebar-menu')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.home": {
+      "id": "dashboard.div.home",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div:has-text(\"Home\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.dashboard": {
+      "id": "dashboard.div.dashboard",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div:has-text(\"Dashboard\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.recentactivities": {
+      "id": "dashboard.div.recentactivities",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div:has-text(\"Recent Activities\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.9": {
+      "id": "dashboard.div.9",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div').nth(9)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.10": {
+      "id": "dashboard.div.10",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div').nth(10)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.11": {
+      "id": "dashboard.div.11",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div').nth(11)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.grid": {
+      "id": "dashboard.div.grid",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div:has-text(\"grid\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.13": {
+      "id": "dashboard.div.13",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div').nth(13)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.14": {
+      "id": "dashboard.div.14",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div').nth(14)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.settings": {
+      "id": "dashboard.div.settings",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div:has-text(\"Settings\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.vivek": {
+      "id": "dashboard.div.vivek",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div:has-text(\"Vivek\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.organizationsettings": {
+      "id": "dashboard.div.organizationsettings",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div:has-text(\"Organization Settings\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.div.datasharing": {
+      "id": "dashboard.div.datasharing",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('div:has-text(\"Data Sharing\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.vivek.ina": {
+      "id": "dashboard.span.vivek.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Vivek\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.1.ina": {
+      "id": "dashboard.span.1.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(1)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.2.indiv": {
+      "id": "dashboard.span.2.indiv",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(2)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.help.indiv": {
+      "id": "dashboard.span.help.indiv",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Help\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.4.ina": {
+      "id": "dashboard.span.4.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(4)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.5.ina": {
+      "id": "dashboard.span.5.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(5)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.6.ina": {
+      "id": "dashboard.span.6.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(6)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.7.ina": {
+      "id": "dashboard.span.7.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(7)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.8.ina": {
+      "id": "dashboard.span.8.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(8)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.9.ina": {
+      "id": "dashboard.span.9.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(9)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.10.ina": {
+      "id": "dashboard.span.10.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(10)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.11.ina": {
+      "id": "dashboard.span.11.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(11)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.12.ina": {
+      "id": "dashboard.span.12.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(12)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.13.ina": {
+      "id": "dashboard.span.13.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(13)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.home.inli": {
+      "id": "dashboard.span.home.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Home\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.15.inidactivitytype": {
+      "id": "dashboard.span.15.inidactivitytype",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(15)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.16.ina": {
+      "id": "dashboard.span.16.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(16)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.name.inli": {
+      "id": "dashboard.span.name.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Name\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.vivekqa5rma.inli": {
+      "id": "dashboard.span.vivekqa5rma.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Vivek QA5RMA\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.email.inli": {
+      "id": "dashboard.span.email.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Email\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.accountrole.inli": {
+      "id": "dashboard.span.accountrole.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Account Role\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.21.ina": {
+      "id": "dashboard.span.21.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(21)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.organizationname.inli": {
+      "id": "dashboard.span.organizationname.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Organization Name\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.vivek.inli": {
+      "id": "dashboard.span.vivek.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Vivek\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.website.inli": {
+      "id": "dashboard.span.website.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Website\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.wwwjivoxcom.inli": {
+      "id": "dashboard.span.wwwjivoxcom.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"www.jivox.com\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.officephone.inli": {
+      "id": "dashboard.span.officephone.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Office Phone\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span._124212.inli": {
+      "id": "dashboard.span._124212.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"124212\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.mobilephone.inli": {
+      "id": "dashboard.span.mobilephone.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Mobile Phone\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span._2414242.inli": {
+      "id": "dashboard.span._2414242.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"2414242\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.vivekkumarjhajivoxcom.inli": {
+      "id": "dashboard.span.vivekkumarjhajivoxcom.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"VivekKumar.Jha@jivox.com\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.createdon.inli": {
+      "id": "dashboard.span.createdon.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Created on\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.satsep2556928.inli": {
+      "id": "dashboard.span.satsep2556928.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Sat Sep 25, 56928\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.corporatelogin.inli": {
+      "id": "dashboard.span.corporatelogin.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Corporate Login\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.disabled.inli": {
+      "id": "dashboard.span.disabled.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Disabled\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.setupinstruction.inli": {
+      "id": "dashboard.span.setupinstruction.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Setup Instruction\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.37.inli": {
+      "id": "dashboard.span.37.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(37)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.38.ina": {
+      "id": "dashboard.span.38.ina",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span').nth(38)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.brands.inli": {
+      "id": "dashboard.span.brands.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"Brands\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.40.inli": {
+      "id": "dashboard.span.40.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"|\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.41.inli": {
+      "id": "dashboard.span.41.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"|\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.42.inli": {
+      "id": "dashboard.span.42.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"|\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.43.inli": {
+      "id": "dashboard.span.43.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"|\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.span.44.inli": {
+      "id": "dashboard.span.44.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('span:has-text(\"|\")')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.ul.0.innav": {
+      "id": "dashboard.ul.0.innav",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('ul').nth(0)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.ul.1.indiv": {
+      "id": "dashboard.ul.1.indiv",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('ul').nth(1)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.ul.2.inli": {
+      "id": "dashboard.ul.2.inli",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('ul').nth(2)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.ul.3.indiv": {
+      "id": "dashboard.ul.3.indiv",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('ul').nth(3)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.ul.4.indiv": {
+      "id": "dashboard.ul.4.indiv",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('ul').nth(4)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.ul.5.indiv": {
+      "id": "dashboard.ul.5.indiv",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('ul').nth(5)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.ul.6.indiv": {
+      "id": "dashboard.ul.6.indiv",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('ul').nth(6)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.ul.7.indiv": {
+      "id": "dashboard.ul.7.indiv",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('ul').nth(7)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.ul.8.indiv": {
+      "id": "dashboard.ul.8.indiv",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('ul').nth(8)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.profileoption.inul": {
+      "id": "dashboard.li.profileoption.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('#profileOption')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.help.inul": {
+      "id": "dashboard.li.help.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(1)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.homedashboard.inul": {
+      "id": "dashboard.li.homedashboard.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(2)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.dashboard.inul": {
+      "id": "dashboard.li.dashboard.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(3)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.labelsaddlabels.inul": {
+      "id": "dashboard.li.labelsaddlabels.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(4)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.prefixaddprefix.inul": {
+      "id": "dashboard.li.prefixaddprefix.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(5)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.supportsupporthelp.inul": {
+      "id": "dashboard.li.supportsupporthelp.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(6)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.home.inul": {
+      "id": "dashboard.li.home.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(7)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.namevivekqa5rma.inul": {
+      "id": "dashboard.li.namevivekqa5rma.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(8)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.organizationnamevivek.inul": {
+      "id": "dashboard.li.organizationnamevivek.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(9)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.websitewwwjivoxcom.inul": {
+      "id": "dashboard.li.websitewwwjivoxcom.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(10)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.officephone124212.inul": {
+      "id": "dashboard.li.officephone124212.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(11)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.mobilephone2414242.inul": {
+      "id": "dashboard.li.mobilephone2414242.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(12)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.corporatelogindisabled.inul": {
+      "id": "dashboard.li.corporatelogindisabled.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(13)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.setupinstruction.inul": {
+      "id": "dashboard.li.setupinstruction.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(14)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.aboutjivox.inul": {
+      "id": "dashboard.li.aboutjivox.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(15)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.termsofuse.inul": {
+      "id": "dashboard.li.termsofuse.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(16)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.privacy.inul": {
+      "id": "dashboard.li.privacy.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(17)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.li.contactus.inul": {
+      "id": "dashboard.li.contactus.inul",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('li').nth(18)",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.button.idactivitytype": {
+      "id": "dashboard.button.idactivitytype",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('#idActivityType')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    },
+    "dashboard.input.jvxcert": {
+      "id": "dashboard.input.jvxcert",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('#jvxCert')",
+        "type": "css",
+        "confidence": 0.5,
+        "source": "fallback-generator"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-26T16:01:03.696Z",
+      "stale": false,
+      "notes": "Automatically discovered via discovery utilities on 2025-12-26T16:01:03.696Z"
+    }
+  },
+  "notes": [
+    "All selectors automatically discovered via discovery utilities",
+    "Selectors follow locator priority order: data-testid → getByRole → getByLabel → ARIA → scoped CSS",
+    "Last updated: 2025-12-26T16:01:03.696Z"
+  ]
+}

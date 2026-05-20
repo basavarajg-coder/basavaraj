@@ -1,0 +1,222 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-01T12:35:00Z",
+  "feature": "managing-accounts",
+  "selectors": {
+    "allAccounts.searchField": {
+      "id": "allAccounts.searchField",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "page.getByLabel('Search for Accounts')",
+        "type": "label",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('input[placeholder*=\"Search for Account\"]')",
+          "type": "scoped-css",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-01T11:30:00Z",
+      "stale": false,
+      "notes": "Search field on All Accounts page - validated via browser snapshot"
+    },
+    "allAccounts.addNewAccountButton": {
+      "id": "allAccounts.addNewAccountButton",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "page.getByRole('link', { name: 'Add New Account' }).filter({ has: page.locator('.btn.btn-primary.btn-round') })",
+        "type": "role-filtered",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('a.btn.btn-primary.btn-round').filter({ hasText: 'Add New Account' })",
+          "type": "scoped-css",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-01T12:35:00Z",
+      "stale": false,
+      "notes": "Add New Account button - there are 2 links (sidebar and page button), filter by .btn.btn-primary.btn-round class to get page button - validated via browser snapshot and test fixes"
+    },
+    "allAccounts.accountCardsContainer": {
+      "id": "allAccounts.accountCardsContainer",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "page.locator('[role=\"grid\"]').first()",
+        "type": "role",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByRole('grid', { name: 'grid' })",
+          "type": "role-with-name",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-01T12:35:00Z",
+      "stale": false,
+      "notes": "Account cards container - grid with role='grid' contains rowgroup with account cards - validated via browser snapshot and test fixes"
+    },
+    "allAccounts.accountCards": {
+      "id": "allAccounts.accountCards",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "rowgroup.locator('> generic > generic')",
+        "type": "nested-generic",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "rowgroup.locator('generic').filter({ hasText: /./ })",
+          "type": "generic-with-text",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-01T12:35:00Z",
+      "stale": false,
+      "notes": "Account cards are nested: rowgroup > generic > generic - account name can be found in heading or first generic element - validated via browser snapshot and test fixes"
+    },
+    "addNewAccount.accountNameField": {
+      "id": "addNewAccount.accountNameField",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "accountForm.locator('generic').filter({ hasText: /Account Name\\*/i }).first().getByRole('textbox').first()",
+        "type": "react-select-scoped",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "accountForm.getByRole('textbox').filter({ hasNot: page.locator('[disabled]') }).first()",
+          "type": "role-enabled",
+          "confidence": 0.85
+        },
+        {
+          "selector": "accountForm.getByRole('textbox').first()",
+          "type": "role-first",
+          "confidence": 0.80
+        }
+      ],
+      "lastValidated": "2025-12-01T12:35:00Z",
+      "stale": false,
+      "notes": "Account Name field - label is 'Account Name*' as generic element, input is textbox with placeholder ' ' - must scope to account form (form[role='form'].account-form) to avoid strict mode violation - validated via browser snapshot and test fixes"
+    },
+    "addNewAccount.accountForm": {
+      "id": "addNewAccount.accountForm",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "page.locator('form[role=\"form\"].account-form').first()",
+        "type": "form-with-class",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('form').filter({ hasText: /Account Name/i }).first()",
+          "type": "form-filtered",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-01T12:35:00Z",
+      "stale": false,
+      "notes": "Account form - there are 2 forms on page (account type selection and account details) - use .first() to avoid strict mode violation - validated via browser snapshot and test fixes"
+    },
+    "addNewAccount.organizationSelect": {
+      "id": "addNewAccount.organizationSelect",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "BasePage.selectFromReactSelectByLabel('Search Organization', optionText)",
+        "type": "react-select-helper",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel('Search Organization').locator('..').locator('input[aria-autocomplete=\"list\"]')",
+          "type": "react-select-scoped",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-01T11:30:00Z",
+      "stale": false,
+      "notes": "React Select component - uses section 2B strategy with helper method"
+    },
+    "addNewAccount.brandSelect": {
+      "id": "addNewAccount.brandSelect",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "BasePage.selectFromReactSelectByLabel('Search Brand', optionText)",
+        "type": "react-select-helper",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel('Search Brand').locator('..').locator('input[aria-autocomplete=\"list\"]')",
+          "type": "react-select-scoped",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-01T11:30:00Z",
+      "stale": false,
+      "notes": "React Select component - uses section 2B strategy with helper method"
+    },
+    "addNewAccount.retailerSelect": {
+      "id": "addNewAccount.retailerSelect",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "BasePage.selectFromReactSelectByLabel('Search Retailer', optionText)",
+        "type": "react-select-helper",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel('Search Retailer').locator('..').locator('input[aria-autocomplete=\"list\"]')",
+          "type": "react-select-scoped",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-01T11:30:00Z",
+      "stale": false,
+      "notes": "React Select component for Davinci accounts - uses section 2B strategy"
+    },
+    "addNewAccount.addAccountButton": {
+      "id": "addNewAccount.addAccountButton",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: /add.*account|Add.*Account/i })",
+        "type": "role",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('button[type=\"submit\"]')",
+          "type": "scoped-css",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-01T11:30:00Z",
+      "stale": false,
+      "notes": "Add Account button - needs browser validation"
+    },
+    "addNewAccount.successMessage": {
+      "id": "addNewAccount.successMessage",
+      "feature": "managing-accounts",
+      "primarySelector": {
+        "selector": "page.getByText('Account created Successfully', { exact: false })",
+        "type": "text",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('[role=\"alert\"], [class*=\"success\"], [class*=\"message\"]')",
+          "type": "scoped-css",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-01T11:30:00Z",
+      "stale": false,
+      "notes": "Success message after account creation - needs browser validation"
+    }
+  }
+}
+

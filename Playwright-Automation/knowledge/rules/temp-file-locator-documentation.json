@@ -1,0 +1,57 @@
+{
+  "id": "temp-file-locator-documentation",
+  "title": "Temp File Locator Documentation Rule",
+  "description": "During browser interaction and discovery scripts, all discovered locators MUST be written to a temp file in JSON format. These locators from the temp file MUST be used when generating test cases and fixing failures.",
+  "workflow": {
+    "generatorPhase": [
+      "During browser interaction to find locators, write discovered locators to temp file: test-artifacts/discovered-locators-<feature>-<timestamp>.json",
+      "When running discovery scripts, write all discovered locators to temp file",
+      "Before generating code, read locators from temp file",
+      "Use locators from temp file when writing Page Objects and tests"
+    ],
+    "healerPhase": [
+      "During browser interaction to find failing locators, write discovered locators to temp file: test-artifacts/discovered-locators-<feature>-<test-name>-<timestamp>.json",
+      "When running discovery scripts for failures, write all discovered locators to temp file",
+      "Before proposing fixes, read locators from temp file",
+      "Use locators from temp file when updating Page Objects and tests"
+    ]
+  },
+  "tempFileFormat": {
+    "location": "test-artifacts/discovered-locators-<feature>-<timestamp>.json",
+    "structure": {
+      "feature": "string - feature name",
+      "testName": "string - test name (for healer phase)",
+      "timestamp": "ISO 8601 timestamp",
+      "failureReason": "string - reason for failure (for healer phase)",
+      "locators": [
+        {
+          "elementName": "string - human-readable element name",
+          "locatorStrategy": "string - locator strategy used (data-testid, role, label, name-attribute, id, etc.)",
+          "locatorValue": "string - actual locator value",
+          "isVisible": "boolean - element visibility status",
+          "isEnabled": "boolean - element enabled status",
+          "validated": "boolean - whether locator was validated",
+          "previousLocator": "string - previous locator that failed (for healer phase)",
+          "previousLocatorFailed": "boolean - whether previous locator failed (for healer phase)"
+        }
+      ]
+    }
+  },
+  "required": [
+    "Write discovered locators to temp file during browser interaction",
+    "Write discovered locators to temp file during discovery script execution",
+    "Read locators from temp file before generating code",
+    "Read locators from temp file before proposing fixes",
+    "Use locators from temp file when writing Page Objects and tests",
+    "Include element name, locator strategy, locator value, and validation status in temp file"
+  ],
+  "forbidden": [
+    "Generating code without reading locators from temp file",
+    "Proposing fixes without reading locators from temp file",
+    "Using locators that were not written to temp file",
+    "Skipping temp file creation during browser interaction"
+  ],
+  "lastUpdated": "2025-12-03T10:30:00Z",
+  "notes": "This rule ensures that all discovered locators are documented and traceable, making it easier to understand why specific locators were chosen and to maintain consistency across test generation and healing phases."
+}
+

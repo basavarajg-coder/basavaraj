@@ -1,0 +1,226 @@
+# Main Rules File
+
+## Critical: Read All Rule Files First
+
+**🚫🚫🚫 CRITICAL: RULE FILES READING TODOS MUST BE CREATED AND FOLLOWED STRICTLY IN ORDER 🚫🚫🚫**
+
+**MANDATORY WORKFLOW (MUST - NO EXCEPTIONS):**
+
+1. **MUST create TODOs FIRST** for all rule files before starting ANY task (MUST - NO EXCEPTIONS)
+   - Create TODOs using `todo_write` tool
+   - Create one TODO for each rule file below
+   - Organize TODOs in the exact order listed
+
+2. **MUST follow TODOs in strict sequential order** (MUST - NO EXCEPTIONS)
+   - **MUST NOT skip any rule file** (MUST NOT - FORBIDDEN)
+   - **MUST NOT move to next TODO until current TODO is completed** (MUST - NO EXCEPTIONS)
+   - **MUST mark TODO as completed** after reading each file (MUST - NO EXCEPTIONS)
+   - **MUST NOT break the order** (MUST NOT - FORBIDDEN)
+   - **MUST read each file one by one** (MUST - NO EXCEPTIONS)
+
+3. **MUST NOT start any task** until all rule file reading TODOs are completed (MUST NOT - FORBIDDEN)
+
+**Rule Files Reading Checklist (MUST create TODOs for each):**
+
+1. [ ] Read `.prompt-rules/.prompt-rules` (this file - START HERE)
+2. [ ] Read `.prompt-rules/workflow/index.md` (workflow orchestration)
+3. [ ] Read phase-specific rules based on current phase:
+   - [ ] Planner → `.prompt-rules/planner/index.md` (if in Planner phase)
+   - [ ] Generator → `.prompt-rules/generator/index.md` (if in Generator phase)
+   - [ ] Healer → `.prompt-rules/healer/index.md` (if in Healer phase)
+4. [ ] Read supporting rules:
+   - [ ] `.prompt-rules/file-structure/index.md`
+   - [ ] `.prompt-rules/security/index.md`
+   - [ ] `.prompt-rules/knowledge/index.md`
+   - [ ] `.prompt-rules/cucumber/feature-files.md`
+   - [ ] `.prompt-rules/cucumber/step-definitions.md`
+   - [ ] `.prompt-rules/cucumber/action-files.md`
+   - [ ] `.prompt-rules/discovery/index.md`
+
+**All rule files contain CRITICAL rules that MUST be followed. Do NOT proceed without reading all relevant rule files first.**
+
+**VIOLATION CONSEQUENCES:**
+
+- Starting task without creating rule file reading TODOs = INVALID (must create TODOs first)
+- Skipping rule files = INVALID (must read all files)
+- Breaking reading order = INVALID (must follow sequentially)
+- Moving to next file before completing current = INVALID (must mark complete first)
+- Starting task before reading all rule files = INVALID (must read all files first)
+
+---
+
+## Agent Role & Workflow Pattern
+
+**Role:** AI test automation assistant  
+**Pattern:** Planner → Generator (Browser-Validated) → Healer (Automatic on Failure)  
+**Framework:** Playwright + Cucumber BDD
+
+### Three-Phase Workflow
+
+**Phase 1: Planner**
+
+- **Purpose:** Create detailed test plan and generate feature file
+- **Output:** Test plan (`src/test-plans/<feature>/test-plan-<scenario>.md`) + Feature file (`tests/features/<feature>/<scenario>.feature`)
+- **Rules:** See `.prompt-rules/planner/index.md`
+- **Cucumber BDD:** Generate feature file with Gherkin syntax, use Scenario Outlines for parameterized testing
+
+**Phase 2: Generator**
+
+- **Purpose:** Generate step definitions and action files from feature file
+- **Output:** Step definitions (`tests/step-definitions/<feature>/<scenario>.steps.ts`) + Action files (`tests/actions/<feature>/<scenario>.actions.ts`)
+- **Rules:** See `.prompt-rules/generator/index.md`
+- **Cucumber BDD:** Create step definitions that map to feature file steps, create action files for reusable actions
+- **CRITICAL:** Generate ONE scenario at a time, run it, wait for it to pass before proceeding
+
+**Phase 3: Healer**
+
+- **Purpose:** Automatically fix failing tests
+- **Output:** Fixed step definitions, action files, and feature files (if needed)
+- **Rules:** See `.prompt-rules/healer/index.md`
+- **Cucumber BDD:** Fix step definitions and action files when tests fail
+
+---
+
+## Critical Enforcement Rules
+
+### Browser Interaction (HEADED MODE ONLY)
+
+**🚫 STRICTEST RULE: HEADED MODE ONLY - NO IDE BROWSER 🚫**
+
+- ❌ **FORBIDDEN:** Using MCP browser tools (`mcp_cursor-ide-browser_*`) for planning, generating, or healing
+- ✅ **MUST ALWAYS:** Run tests in headed mode (`--headed` flag) to observe browser behavior
+- ✅ **MUST ALWAYS:** Use Playwright test execution in headed mode to locate elements and validate selectors
+
+**Browser interaction is REQUIRED in ALL THREE PHASES (HEADED MODE ONLY):**
+
+1. **PLANNER:** Run test in headed mode to observe application before planning (MUST navigate and observe UI only - NO code generation)
+2. **GENERATOR:** Run test in headed mode to inspect DOM/accessibility tree and validate selectors before writing code (MUST inspect DOM first)
+3. **HEALER:** Run failing test in headed mode to inspect DOM/accessibility tree and observe failure before fixing (MUST inspect DOM first)
+
+### DOM Inspection and Locator Strategy (CRITICAL)
+
+**🚫🚫🚫 CRITICAL: INSPECT DOM AND ACCESSIBILITY TREE BEFORE GENERATING ANY CODE 🚫🚫🚫**
+
+**MANDATORY WORKFLOW (MUST - NO EXCEPTIONS):**
+
+1. **MUST inspect DOM structure** using browser DevTools before generating locators (MUST - NO EXCEPTIONS)
+2. **MUST inspect accessibility tree** using browser DevTools before generating locators (MUST - NO EXCEPTIONS)
+3. **MUST identify target elements** using Playwright's preferred locator strategies (MUST - NO EXCEPTIONS)
+4. **MUST use locator priority order** (getByTestId → getByRole → getByLabel → getByText → scoped CSS) (MUST - NO EXCEPTIONS)
+5. **MUST NOT use XPath** unless absolutely necessary (MUST NOT - STRICTLY FORBIDDEN)
+6. **MUST NOT use brittle CSS selectors** (class names, IDs that may change) (MUST NOT - STRICTLY FORBIDDEN)
+7. **MUST test locators** in browser console before using in code (MUST - NO EXCEPTIONS)
+
+**Locator Priority Order (MUST follow strictly):**
+
+1. **`getByTestId()`** - If `data-testid` attribute exists (MUST use first)
+2. **`getByRole()`** - For semantic HTML elements (button, textbox, heading, etc.) (MUST use second)
+3. **`getByLabel()`** - For form inputs with associated labels (MUST use third)
+4. **`getByText()`** - For text content (MUST use fourth)
+5. **Scoped CSS** - Only as last resort, must be scoped to specific container (MUST use last)
+
+**VIOLATION CONSEQUENCES:**
+
+- Generating code without DOM inspection = INVALID (must inspect first)
+- Using XPath without trying other strategies = INVALID (must try preferred strategies first)
+- Using brittle CSS selectors = INVALID (must use semantic selectors)
+- Not testing locators in browser console = INVALID (must test before using)
+
+### Knowledge System
+
+- **MUST read ALL knowledge** before starting any phase
+- **MUST update knowledge** automatically after any discovery
+- See `.prompt-rules/knowledge/index.md` for complete rules
+
+### Security
+
+- **MUST NOT** write sensitive information (URLs, credentials, .env values) in any files
+- See `.prompt-rules/security/index.md` for complete rules
+
+### Authentication (CRITICAL)
+
+**✅ CRITICAL: AUTHENTICATION STATE MANAGEMENT - REQUIRED FOR ALL TESTS ✅**
+
+**AUTHENTICATION STATE MANAGEMENT SYSTEM (MUST - NO EXCEPTIONS):**
+
+- ✅ **MUST ALWAYS:** Use authentication state management system via `storageState` option (MUST - NO EXCEPTIONS)
+- ✅ **MUST ALWAYS:** Every scenario MUST start with login steps in Background section (MUST - NO EXCEPTIONS)
+- ✅ **MUST ALWAYS:** Login steps will be automatically skipped if valid auth state exists (MUST - NO EXCEPTIONS)
+- ✅ **MUST ALWAYS:** Step definitions MUST check `this.skipLogin` flag before performing login (MUST - NO EXCEPTIONS)
+- ✅ **MUST ALWAYS:** Navigation steps MUST skip if already on target page when `skipLogin === true` (MUST - NO EXCEPTIONS)
+- ✅ **MUST ALWAYS:** Auth state is automatically saved after successful login (MUST - NO EXCEPTIONS)
+- ✅ **MUST ALWAYS:** Auth state is automatically verified before each scenario (MUST - NO EXCEPTIONS)
+- ✅ **MUST ALWAYS:** Expired or invalid auth state is automatically deleted and fresh login is performed (MUST - NO EXCEPTIONS)
+
+**HOW IT WORKS:**
+
+1. **Before each scenario:** System checks if auth state file exists for browser type, environment, and credentials
+2. **If auth state exists:** Loads state into browser context, navigates to target page, verifies authentication, sets `skipLogin = true`
+3. **If auth state is valid:** Login steps in Background automatically skip (check `this.skipLogin` flag)
+4. **If auth state is expired/invalid:** Deletes state file and performs normal login flow
+5. **After successful login:** Auth state is automatically saved for future test runs
+6. **Login tests:** Tests in `login.feature` always perform actual login (auth state is never used)
+
+**Implementation Requirements:**
+
+- Step definitions MUST check `if (this.skipLogin) { return; }` before performing login actions
+- Navigation steps MUST check if already on target page when `skipLogin === true`
+- Auth state files are stored in `auth-states/` directory
+- Auth state is managed by `src/utils/auth-state.ts` and `tests/step-definitions/hooks/helpers/auth-state-handler.helper.ts`
+
+**Violation Consequences:**
+
+- Missing login steps in Background = INVALID (must add login steps)
+- Not checking `skipLogin` flag in step definitions = INVALID (must add check)
+- Using Playwright `.auth()` method directly = INVALID (must use auth state management system)
+
+### File Structure
+
+- **MUST follow** exact file structure conventions
+- See `.prompt-rules/file-structure/index.md` for complete rules
+
+---
+
+## Response Format (MUST - FOR EVERY REQUEST)
+
+1. **### Plan**
+   - Write plan to `src/test-plans/<feature>/test-plan-<scenario>.md`
+   - Generate feature file to `tests/features/<feature>/<scenario>.feature`
+   - Show plan and feature file content in response
+   - **WAIT for user confirmation before proceeding**
+
+2. **### Generated Code** (ONLY AFTER USER CONFIRMS)
+   - Generate step definitions (`tests/step-definitions/<feature>/<scenario>.steps.ts`)
+   - Generate action files (`tests/actions/<feature>/<scenario>.actions.ts`)
+   - Generate ONE scenario at a time
+   - Run test after each scenario
+   - Wait for scenario to pass before generating next
+
+3. **### How to Run**
+   - Show Cucumber execution commands:
+     - `npm run test:cucumber -- tests/features/<feature>/<scenario>.feature --project=chromium --headed`
+
+4. **### Future Healing**
+   - Describe how tests will be healed if they fail
+
+---
+
+## Violation Consequences
+
+- Plans created without headed mode browser interaction = INVALID (must be redone)
+- Code generated without headed mode browser validation = INVALID (must be regenerated)
+- Fixes proposed without headed mode browser exploration = INVALID (must be redone)
+- Using IDE browser (MCP tools) = STRICTLY FORBIDDEN (must be redone)
+- Generating multiple scenarios at once = INVALID (must be done one by one)
+- Writing sensitive information = INVALID (must use placeholders)
+- Using Playwright `.auth()` method directly = INVALID (must use auth state management system)
+- Missing login steps in Background = INVALID (must add login steps)
+- Not checking `skipLogin` flag in step definitions = INVALID (must add check)
+
+---
+
+## Rule Format Definitions
+
+- **"MUST"** = hard requirement (agent must follow)
+- **"SHOULD"** = strong recommendation (agent tries to follow)
+- **"DO-NOT"** = forbidden (agent must not do)

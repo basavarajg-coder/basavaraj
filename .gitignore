@@ -1,0 +1,16 @@
+# Playwright-only push (excludes legacy jivox monorepo with secrets/large files)
+node_modules/
+.env
+.playwright-browsers/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+test-artifacts/
+allure-results/
+allure-report/
+.auth/
+auth-states/
+*.log
+.DS_Store

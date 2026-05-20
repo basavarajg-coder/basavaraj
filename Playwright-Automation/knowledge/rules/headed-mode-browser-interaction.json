@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-03T02:00:00Z",
+  "rules": [
+    {
+      "ruleName": "headed-mode-only-browser-interaction",
+      "pattern": "ALL browser interaction MUST be in headed mode - NEVER use IDE browser (MCP tools)",
+      "useCase": "Planner, Generator, and Healer phases - all browser interaction",
+      "priority": "STRICTEST RULE",
+      "enforcement": "MUST - ABSOLUTELY FORBIDDEN to use IDE browser",
+      "forbidden": [
+        "Using MCP browser tools (mcp_cursor-ide-browser_*) for planning, generating, or healing",
+        "Using IDE browser for element discovery or validation",
+        "Using IDE browser for debugging"
+      ],
+      "required": [
+        "Run tests in headed mode (--headed flag) to observe browser behavior",
+        "Use Playwright test execution in headed mode to locate elements and validate selectors",
+        "Run actual test commands in headed mode to see what's happening in the browser",
+        "Use npx playwright test --headed to run tests and observe browser interactions"
+      ],
+      "phases": {
+        "planner": {
+          "required": [
+            "Run test in headed mode to observe the application before planning",
+            "Navigate to page by running test in headed mode",
+            "Observe elements in headed mode browser window before listing them in plan",
+            "Discover actual element locations by running tests in headed mode"
+          ],
+          "forbidden": [
+            "Using IDE browser (MCP tools) for planning",
+            "Creating plan without browser interaction in headed mode"
+          ],
+          "consequence": "PLAN IS INVALID if created without browser interaction in headed mode"
+        },
+        "generator": {
+          "required": [
+            "Run test in headed mode to validate selectors before writing code",
+            "Observe element interactions in headed mode browser window before finalizing selectors",
+            "Verify selectors work by running tests in headed mode before generating code",
+            "Locate elements by running actual test commands in headed mode"
+          ],
+          "forbidden": [
+            "Using IDE browser (MCP tools) for element discovery",
+            "Writing code from assumptions",
+            "Creating selectors without headed mode browser inspection"
+          ],
+          "consequence": "CODE IS INVALID if generated without browser validation in headed mode"
+        },
+        "healer": {
+          "required": [
+            "Run failing test in headed mode to observe the failure before fixing",
+            "Reproduce failure in headed mode browser window before proposing fix",
+            "Discover correct selectors by running tests in headed mode to see what works",
+            "Validate fixes by running tests in headed mode before proposing them"
+          ],
+          "forbidden": [
+            "Using IDE browser (MCP tools) for debugging",
+            "Proposing fixes without browser exploration in headed mode"
+          ],
+          "consequence": "FIXES ARE INVALID if proposed without browser exploration in headed mode"
+        }
+      },
+      "violationConsequences": [
+        "Plans created without headed mode browser interaction = INVALID (must be redone)",
+        "Code generated without headed mode browser validation = INVALID (must be regenerated)",
+        "Fixes proposed without headed mode browser exploration = INVALID (must be redone)",
+        "Using IDE browser (MCP tools) for planning/generating/healing = STRICTLY FORBIDDEN (must be redone)"
+      ],
+      "examples": [
+        "Generator phase: Run 'npx playwright test --project=chromium --headed' to navigate to page, observe elements, then create discovery script with correct locators",
+        "Healer phase: Run failing test in headed mode, observe failure, take screenshots, capture HTML, then create discovery script to locate failing elements"
+      ],
+      "source": "cursorrules-section-1-critical-enforcement",
+      "lastValidated": "2025-12-03T02:00:00Z",
+      "stale": false,
+      "notes": "STRICTEST RULE: All browser interaction must be in headed mode, never use IDE browser (MCP tools)"
+    }
+  ]
+}
+

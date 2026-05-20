@@ -1,0 +1,253 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-11-30T17:45:00Z",
+  "feature": "login",
+  "description": "Learned selectors for login and logout functionality - validated via browser interaction",
+  "selectors": {
+    "login.emailInput": {
+      "id": "login.emailInput",
+      "feature": "login",
+      "primarySelector": {
+        "selector": "page.locator('#loginEmail')",
+        "type": "css",
+        "confidence": 0.95,
+        "source": "mcp-inspection-2025-11-30"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByRole('button', { name: 'Sign in' }).locator('..').locator('..').locator('..').getByRole('textbox', { name: 'Email' })",
+          "type": "scoped-role",
+          "confidence": 0.80,
+          "source": "mcp-inspection-2025-11-30"
+        }
+      ],
+      "lastValidated": "2025-11-30T17:40:00Z",
+      "stale": false,
+      "notes": "Email input field - validated via browser interaction. Primary selector uses ID (#loginEmail) because there are 2 email fields (login and forgot password). getByRole('textbox', { name: 'Email' }) resolves to 2 elements, so ID selector is more specific. Validated on 2025-11-30."
+    },
+    "login.passwordInput": {
+      "id": "login.passwordInput",
+      "feature": "login",
+      "primarySelector": {
+        "selector": "page.getByRole('textbox', { name: 'Password' })",
+        "type": "role",
+        "confidence": 0.95,
+        "source": "mcp-inspection-2025-01-24"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('input[type=\"password\"]')",
+          "type": "css",
+          "confidence": 0.85,
+          "source": "mcp-inspection-2025-01-24"
+        }
+      ],
+      "lastValidated": "2025-01-24T00:00:00Z",
+      "stale": false,
+      "notes": "Password input field - validated via browser interaction, works with getByRole('textbox', { name: 'Password' })"
+    },
+    "login.signInButton": {
+      "id": "login.signInButton",
+      "feature": "login",
+      "primarySelector": {
+        "selector": "page.locator('#btnSignIn')",
+        "type": "css",
+        "confidence": 0.98,
+        "source": "qa2-dom-2026-03-18"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByRole('button', { name: 'Sign in' })",
+          "type": "role",
+          "confidence": 0.85,
+          "source": "mcp-inspection-2025-01-24"
+        }
+      ],
+      "lastValidated": "2026-03-18T00:00:00Z",
+      "stale": false,
+      "notes": "Submit button type=submit id=btnSignIn. Prefer ID over role (text casing/spacing varies). Disabled until email+password filled."
+    },
+    "login.forgotPasswordLink": {
+      "id": "login.forgotPasswordLink",
+      "feature": "login",
+      "primarySelector": {
+        "selector": "page.getByRole('link', { name: 'Forgot your password?' })",
+        "type": "role",
+        "confidence": 0.95,
+        "source": "mcp-inspection-2025-01-24"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-01-24T00:00:00Z",
+      "stale": false,
+      "notes": "Forgot password link - validated via browser interaction"
+    },
+    "login.welcomeHeading": {
+      "id": "login.welcomeHeading",
+      "feature": "login",
+      "primarySelector": {
+        "selector": "page.getByRole('heading', { name: 'Welcome. Sign In' })",
+        "type": "role",
+        "confidence": 0.95,
+        "source": "mcp-inspection-2025-01-24"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-01-24T00:00:00Z",
+      "stale": false,
+      "notes": "Welcome heading - validated via browser interaction, used to verify login form is visible"
+    },
+    "login.errorMessage": {
+      "id": "login.errorMessage",
+      "feature": "login",
+      "primarySelector": {
+        "selector": "page.locator('#loginErrMsg')",
+        "type": "css",
+        "confidence": 0.98,
+        "source": "qa5-dom-2026-03-18"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('[role=\"alert\"]')",
+          "type": "role",
+          "confidence": 0.80,
+          "source": "mcp-inspection"
+        },
+        {
+          "selector": "page.locator('text=/invalid|error|incorrect|failed/i')",
+          "type": "text",
+          "confidence": 0.75,
+          "source": "fallback"
+        }
+      ],
+      "lastValidated": "2026-03-18T00:00:00Z",
+      "stale": false,
+      "notes": "Invalid credentials / validation error: p#loginErrMsg inside form#loginForm. Shown for invalid password, empty email, wrong credentials. Text: 'The credentials entered are invalid'."
+    },
+    "dashboard.profileDropdown": {
+      "id": "dashboard.profileDropdown",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.locator('a').filter({ hasText: 'vivek' })",
+        "type": "scoped-css",
+        "confidence": 0.90,
+        "source": "mcp-inspection-2025-01-24"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('img[alt=\"profile\"]').locator('..')",
+          "type": "scoped-css",
+          "confidence": 0.80,
+          "source": "mcp-inspection-2025-01-24"
+        }
+      ],
+      "lastValidated": "2025-01-24T00:00:00Z",
+      "stale": false,
+      "notes": "Profile dropdown - validated via browser interaction, contains user name 'vivek' (may need to be parameterized for different users)"
+    },
+    "dashboard.logOutOption": {
+      "id": "dashboard.logOutOption",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.getByText('Log Out')",
+        "type": "text",
+        "confidence": 0.95,
+        "source": "mcp-inspection-2025-01-24"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-01-24T00:00:00Z",
+      "stale": false,
+      "notes": "Log Out option in profile dropdown - validated via browser interaction"
+    },
+    "dashboard.dashboardHeading": {
+      "id": "dashboard.dashboardHeading",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.getByRole('heading', { name: 'Dashboard' })",
+        "type": "role",
+        "confidence": 0.95,
+        "source": "mcp-inspection-2025-01-24"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-01-24T00:00:00Z",
+      "stale": false,
+      "notes": "Dashboard heading - validated via browser interaction, used to verify dashboard is loaded"
+    },
+    "dashboard.recentActivitiesHeading": {
+      "id": "dashboard.recentActivitiesHeading",
+      "feature": "dashboard",
+      "primarySelector": {
+        "selector": "page.getByRole('heading', { name: 'Recent Activities' })",
+        "type": "role",
+        "confidence": 0.95,
+        "source": "mcp-inspection-2025-01-24"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-01-24T00:00:00Z",
+      "stale": false,
+      "notes": "Recent Activities heading - validated via browser interaction"
+    },
+    "login.sessionConfirmationModal.container": {
+      "id": "login.sessionConfirmationModal.container",
+      "feature": "login",
+      "primarySelector": {
+        "selector": "page.locator('#sessionModal')",
+        "type": "css",
+        "confidence": 0.98,
+        "source": "qa5-dom-2026-03-18"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2026-03-18T00:00:00Z",
+      "stale": false,
+      "notes": "Session confirmation modal wrapper div#sessionModal.modal - wait for hidden after clicking terminate."
+    },
+    "login.sessionConfirmationModal.terminateButton": {
+      "id": "login.sessionConfirmationModal.terminateButton",
+      "feature": "login",
+      "primarySelector": {
+        "selector": "page.locator('#btnForceIn')",
+        "type": "css",
+        "confidence": 0.98,
+        "source": "qa5-dom-2026-03-18"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByRole('button', { name: 'Terminate the other session and Login' })",
+          "type": "role",
+          "confidence": 0.90,
+          "source": "mcp-inspection-2025-11-30"
+        },
+        {
+          "selector": "page.locator('#sessionModal button.btn-primary')",
+          "type": "css",
+          "confidence": 0.85,
+          "source": "qa5-dom-2026-03-18"
+        }
+      ],
+      "lastValidated": "2026-03-18T00:00:00Z",
+      "stale": false,
+      "notes": "Terminate other session and login - button#btnForceIn inside #sessionModal (name=forcein). Click to proceed."
+    },
+    "login.sessionConfirmationModal.heading": {
+      "id": "login.sessionConfirmationModal.heading",
+      "feature": "login",
+      "primarySelector": {
+        "selector": "page.getByRole('heading', { name: /confirm.*session/i })",
+        "type": "role",
+        "confidence": 0.95,
+        "source": "mcp-inspection-2025-11-30"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-11-30T16:32:00Z",
+      "stale": false,
+      "notes": "Session confirmation modal heading - used to detect if modal is visible. Validated via browser interaction on 2025-11-30."
+    }
+  },
+  "notes": [
+    "All selectors validated via browser interaction using MCP browser tools",
+    "Selectors follow locator priority order: getByLabel → getByRole → getByText → scoped CSS",
+    "Profile dropdown selector uses 'vivek' text - may need parameterization for different users",
+    "Cross-browser validation recommended: Chromium, Firefox, WebKit",
+    "Session confirmation modal appears after clicking Sign In when existing session exists - must handle before navigation can proceed",
+    "Login redirect pattern: login.html → / → /home/dashboard (multi-step redirect requires multi-step wait strategy)"
+  ]
+}
+

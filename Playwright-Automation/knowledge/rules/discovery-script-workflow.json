@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-03T02:00:00Z",
+  "rules": [
+    {
+      "ruleName": "discovery-script-pre-observation-requirement",
+      "pattern": "BEFORE creating discovery scripts, MUST observe page in headed mode",
+      "useCase": "Generator and Healer phases - creating discovery scripts",
+      "priority": "CRITICAL",
+      "enforcement": "MUST - STRICTLY FORBIDDEN to create discovery scripts by assumption",
+      "workflow": [
+        "Step 1: Run simple test in headed mode to navigate to target page",
+        "Step 2: Observe actual page structure in headed mode browser window",
+        "Step 3: Take screenshots of page at key points",
+        "Step 4: Capture HTML/page content to understand element structure",
+        "Step 5: Manually test locators in browser console or via simple test commands",
+        "Step 6: Document browser observations",
+        "Step 7: ONLY THEN create discovery script with correct locators based on actual observations"
+      ],
+      "forbidden": [
+        "Creating discovery scripts by assumption",
+        "Writing discovery scripts without first observing actual page in headed mode",
+        "Using IDE browser (MCP tools) for element discovery"
+      ],
+      "required": [
+        "Run browser in headed mode BEFORE creating discovery script",
+        "Take screenshots for visual reference",
+        "Capture HTML/page content",
+        "Manually test locators",
+        "Document observations before creating discovery script"
+      ],
+      "violationConsequences": "Discovery scripts created by assumption = INVALID (must be redone)",
+      "examples": [
+        "Before creating discovery script for upload mode column mapping: Run test in headed mode, observe page, take screenshots, capture HTML, then create discovery script with correct locators"
+      ],
+      "source": "cursorrules-section-6-step-2-and-section-7-step-2",
+      "lastValidated": "2025-12-03T02:00:00Z",
+      "stale": false,
+      "notes": "Critical rule added 2025-12-03: Discovery scripts must be based on actual browser observations, not assumptions"
+    }
+  ]
+}
+

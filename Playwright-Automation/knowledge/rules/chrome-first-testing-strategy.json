@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-03T02:00:00Z",
+  "rules": [
+    {
+      "ruleName": "chrome-first-testing-approach",
+      "pattern": "Test in Chromium initially, then expand to Firefox and WebKit after user confirmation",
+      "useCase": "Generator and Healer phases - cross-browser testing",
+      "priority": "MUST",
+      "enforcement": "MUST - Chrome-first approach",
+      "why": [
+        "More efficient: Fix issues in one browser first, then expand",
+        "Faster feedback: Get tests working quickly in Chromium",
+        "Better quality: Ensure stable base before cross-browser validation",
+        "User control: User decides when to expand to other browsers"
+      ],
+      "generatorPhase": {
+        "initial": [
+          "MUST generate tests to run in Chromium ONLY initially",
+          "MUST use --project=chromium or --browser=chromium flag when running tests",
+          "MUST NOT generate tests for Firefox/WebKit until Chromium tests pass",
+          "MUST write test code that works in Chromium first"
+        ],
+        "afterChromePasses": [
+          "MUST inform user that Chromium tests pass",
+          "MUST ask user: 'Chromium tests are passing. Should I now run tests in Firefox and WebKit?'",
+          "MUST wait for user confirmation before running Firefox/WebKit tests",
+          "Only after user confirms, run tests in Firefox and WebKit"
+        ],
+        "testCommands": {
+          "initial": "npx playwright test <test-path> --project=chromium --headed --workers=1",
+          "afterConfirmation": "npx playwright test <test-path> --headed --workers=1"
+        }
+      },
+      "healerPhase": {
+        "initial": [
+          "MUST heal tests in Chromium ONLY initially",
+          "MUST use --project=chromium or --browser=chromium flag when running tests",
+          "MUST NOT attempt to heal Firefox/WebKit tests until Chromium tests pass",
+          "MUST fix issues in Chromium first"
+        ],
+        "afterChromePasses": [
+          "MUST inform user that Chromium tests pass",
+          "MUST ask user: 'Chromium tests are passing. Should I now run tests in Firefox and WebKit?'",
+          "MUST wait for user confirmation before running Firefox/WebKit tests",
+          "Only after user confirms, run tests in Firefox and WebKit and heal any failures"
+        ]
+      },
+      "crossBrowserValidation": {
+        "afterChromePasses": [
+          "MUST validate selectors, wait conditions, and interactions across Firefox and WebKit",
+          "MUST choose locators that work reliably in all three browsers",
+          "MUST choose wait conditions that work reliably in all three browsers",
+          "MUST choose interaction patterns that work reliably in all three browsers",
+          "If element behaves differently across browsers, MUST automatically adjust to use the most stable, cross-browser option",
+          "Output MUST produce code that is consistent, reliable, and stable on Chromium, Firefox, and WebKit"
+        ]
+      },
+      "exceptions": [
+        "If user explicitly requests: 'test in all browsers', 'run in firefox and webkit', etc.",
+        "If user explicitly requests cross-browser testing from the start"
+      ],
+      "source": "cursorrules-section-2C-browser-testing-strategy",
+      "lastValidated": "2025-12-03T02:00:00Z",
+      "stale": false,
+      "notes": "Chrome-first testing strategy: Test in Chromium initially, then expand to Firefox/WebKit after user confirmation"
+    }
+  ]
+}
+

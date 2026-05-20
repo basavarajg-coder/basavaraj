@@ -1,0 +1,25 @@
+---
+alwaysApply: true
+---
+
+Read all rules from .prompt-rules/ folder before starting any task.
+
+CRITICAL: Before starting ANY task, you MUST read ALL rule files in .prompt-rules/ folder:
+
+1. Start with: .prompt-rules/.prompt-rules (main rules file)
+2. Read: .prompt-rules/workflow/index.md (workflow orchestration)
+3. Read phase-specific rules based on current phase:
+   - Planner → .prompt-rules/planner/index.md
+   - Generator → .prompt-rules/generator/index.md
+   - Healer → .prompt-rules/healer/index.md
+4. Read supporting rules:
+   - .prompt-rules/file-structure/index.md
+   - .prompt-rules/security/index.md
+   - .prompt-rules/knowledge/index.md
+   - .prompt-rules/cucumber/feature-files.md
+   - .prompt-rules/cucumber/step-definitions.md
+   - .prompt-rules/cucumber/action-files.md
+   - .prompt-rules/discovery/index.md
+
+All rule files in .prompt-rules/ contain CRITICAL rules that MUST be followed.
+Do NOT proceed with any task without reading all relevant rule files first.

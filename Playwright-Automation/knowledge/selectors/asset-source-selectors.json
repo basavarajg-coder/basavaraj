@@ -1,0 +1,586 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-04T12:30:00Z",
+  "feature": "asset-source-management",
+  "selectors": {
+    "addAssetSource.serviceNameInput": {
+      "id": "addAssetSource.serviceNameInput",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('input[name=\"serviceName\"]')",
+        "type": "name-attribute",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel('Service Name')",
+          "type": "label",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-02T00:10:00Z",
+      "stale": false,
+      "notes": "Service name input field - validated via codegen flow"
+    },
+    "addAssetSource.feedTypeOption": {
+      "id": "addAssetSource.feedTypeOption",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByRole('listitem').filter({ hasText: 'Feed' }).getByRole('insertion')",
+        "type": "role-filtered",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('[role=\"listitem\"]').filter({ hasText: /Feed/i })",
+          "type": "scoped-css",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-04T12:30:00Z",
+      "stale": false,
+      "notes": "Feed type option - CRITICAL: Used for BOTH Feed mode selection AND Feed type selection. For Geo Feed scenarios, MUST use this locator directly for Feed mode (not feedModeRadio). This locator is clicked twice: once for Feed mode, once for Feed type. Validated via codegen flow and Geo Feed implementation."
+    },
+    "addAssetSource.protocolDropdown": {
+      "id": "addAssetSource.protocolDropdown",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('#feedUrlProtocolSelectBoxIt')",
+        "type": "id",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel('Protocol')",
+          "type": "label",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-02T00:10:00Z",
+      "stale": false,
+      "notes": "Protocol dropdown - SelectBoxIt component - validated via codegen flow"
+    },
+    "addAssetSource.googleSheetsOption": {
+      "id": "addAssetSource.googleSheetsOption",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('#feedUrlProtocolSelectBoxItOptions').getByText('Google Sheets/Drive')",
+        "type": "scoped-text",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByText('Google Sheets/Drive')",
+          "type": "text",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-02T00:10:00Z",
+      "stale": false,
+      "notes": "Google Sheets/Drive option in protocol dropdown - validated via codegen flow"
+    },
+    "addAssetSource.googleSheetsUrlInput": {
+      "id": "addAssetSource.googleSheetsUrlInput",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByRole('textbox', { name: /https:\\/\\/docs\\.google\\.com or/i })",
+        "type": "role-with-name",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('input[placeholder*=\"docs.google.com\"]')",
+          "type": "scoped-css",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-02T00:10:00Z",
+      "stale": false,
+      "notes": "Google Sheets URL input field - validated via codegen flow"
+    },
+    "addAssetSource.continueButton": {
+      "id": "addAssetSource.continueButton",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: /continue|Continue/i })",
+        "type": "role",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('button').filter({ hasText: /Continue/i })",
+          "type": "scoped-css",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-02T00:10:00Z",
+      "stale": false,
+      "notes": "Continue button - validated via codegen flow"
+    },
+    "addAssetSource.columnMappingFields": {
+      "id": "addAssetSource.columnMappingFields",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "Column mapping fields use IDs: #feedReportingColumn, #feedAssetGroupColumn, #feedClickThroughURLColumn, #feedBrandColumn, #feedProductColumn, #feedCategoryColumn, #feedSubCategoryColumn, #feedProductImageColumn, #feedProductIdColumn",
+        "type": "id-based",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "Fields use autocomplete with UI IDs (e.g., #ui-id-43, #ui-id-52) - type value first, then select from dropdown",
+          "type": "autocomplete-pattern",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-02T01:10:00Z",
+      "stale": false,
+      "notes": "Column mapping fields - use type-then-select pattern with fallback: 1) Click field, 2) Fill value (e.g., 'Brand', 'Product-Name', 'Product Category'), 3) Wait 1000ms for dropdown, 4) Try to find and click option from 'ul.ui-autocomplete:visible li' filtered by text, 5) If dropdown option not found, fallback to just filling the value directly - validated in headed mode"
+    },
+    "addAssetSource.columnMappingDropdown": {
+      "id": "addAssetSource.columnMappingDropdown",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('ul.ui-autocomplete:visible li').filter({ hasText: /ColumnValue/i }).first()",
+        "type": "visible-autocomplete",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "If dropdown option not found, just fill the value directly without selecting",
+          "type": "fallback-fill",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-02T01:10:00Z",
+      "stale": false,
+      "notes": "Column mapping dropdown options - use 'ul.ui-autocomplete:visible li' to find visible dropdown options, filter by text, then click. If not found within 5 seconds, fallback to just filling the value - validated in headed mode"
+    },
+    "addAssetSource.saveButton": {
+      "id": "addAssetSource.saveButton",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: '+ Save' })",
+        "type": "role",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('button').filter({ hasText: /Save/i })",
+          "type": "scoped-css",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-02T00:10:00Z",
+      "stale": false,
+      "notes": "Save button - validated via codegen flow"
+    },
+    "manageAssetSource.addAssetSourceButton": {
+      "id": "manageAssetSource.addAssetSourceButton",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: '+ Add Asset Source' })",
+        "type": "role",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('button').filter({ hasText: /Add Asset Source/i })",
+          "type": "scoped-css",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-02T00:10:00Z",
+      "stale": false,
+      "notes": "Add Asset Source button - validated via codegen flow"
+    },
+    "allAccounts.navigateToAllAccountsViaUI": {
+      "id": "allAccounts.navigateToAllAccountsViaUI",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByText('Accounts', { exact: true }).click(); page.getByRole('link', { name: 'All Accounts' }).click()",
+        "type": "ui-navigation",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-02T02:50:00Z",
+      "stale": false,
+      "notes": "Navigation to All Accounts via UI - click Accounts menu, then All Accounts link - now in AllAccountsPage.navigateToAllAccountsViaUI() - validated in headed mode"
+    },
+    "allAccounts.searchAndClickTemplateAccount": {
+      "id": "allAccounts.searchAndClickTemplateAccount",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByRole('textbox', { name: 'Search for Accounts' }).fill('Template'); page.getByRole('button').nth(1).click(); page.locator('[id=\"14771\"]').first().click()",
+        "type": "ui-navigation",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('[id]').filter({ hasText: /Template/i }).first().click()",
+          "type": "fallback-template-search",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-02T02:50:00Z",
+      "stale": false,
+      "notes": "Search for Template account and click - now in AllAccountsPage.searchAndClickTemplateAccount() - validated in headed mode"
+    },
+    "manageAssetSource.clickAccountMenuItem": {
+      "id": "manageAssetSource.clickAccountMenuItem",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('div:nth-child(2) > .mX6K8Gqp0ZTTN4La7Ae_').click()",
+        "type": "scoped-css",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-02T02:50:00Z",
+      "stale": false,
+      "notes": "Click account menu item - now in ManageAssetSourcePage.clickAccountMenuItem() - validated in headed mode"
+    },
+    "manageAssetSource.navigateToAssetsMenu": {
+      "id": "manageAssetSource.navigateToAssetsMenu",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('div').filter({ hasText: /^Assets$/ }).click()",
+        "type": "scoped-css",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-02T02:50:00Z",
+      "stale": false,
+      "notes": "Navigate to Assets menu - now in ManageAssetSourcePage.navigateToAssetsMenu() - validated in headed mode"
+    },
+    "addAssetSource.uploadModeRadio": {
+      "id": "addAssetSource.uploadModeRadio",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByLabel('Upload', { exact: true })",
+        "type": "label",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByRole('radio', { name: 'Upload' })",
+          "type": "role",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-02T12:13:00Z",
+      "stale": false,
+      "notes": "Upload mode radio button - validated via headed browser interaction on 2025-12-02"
+    },
+    "addAssetSource.geoFeedCheckbox": {
+      "id": "addAssetSource.geoFeedCheckbox",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('input[name=\"geoEnabled\"][type=\"checkbox\"]')",
+        "type": "name-attribute",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByText('Geo Feed', { exact: false }).locator('..').locator('input[type=\"checkbox\"]')",
+          "type": "text-navigation",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-02T12:13:00Z",
+      "stale": false,
+      "notes": "Geo Feed checkbox - name='geoEnabled' - Click intercepted by iCheck helper (<ins class=\"iCheck-helper\"></ins>) - Use force: true or JavaScript to set checked state - validated via headed browser interaction on 2025-12-02"
+    },
+    "addAssetSource.uploadFileButton": {
+      "id": "addAssetSource.uploadFileButton",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: /Upload File/i })",
+        "type": "role",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByText('Upload File', { exact: false })",
+          "type": "text",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-02T12:13:00Z",
+      "stale": false,
+      "notes": "Upload File button - validated via headed browser interaction on 2025-12-02"
+    },
+    "addAssetSource.replaceModeRadio": {
+      "id": "addAssetSource.replaceModeRadio",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByLabel('Replace', { exact: true })",
+        "type": "label",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByRole('radio', { name: 'Replace' })",
+          "type": "role",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-02T12:13:00Z",
+      "stale": false,
+      "notes": "Replace update mode radio button - validated via headed browser interaction on 2025-12-02"
+    },
+    "addAssetSource.firstRowIsTitleCheckbox": {
+      "id": "addAssetSource.firstRowIsTitleCheckbox",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByText('First Row is Title', { exact: false }).locator('..').locator('input[type=\"checkbox\"]')",
+        "type": "text-navigation",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('input[type=\"checkbox\"]').filter({ has: page.getByText('First Row is Title', { exact: false }) })",
+          "type": "filtered-checkbox",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-02T12:13:00Z",
+      "stale": false,
+      "notes": "First Row is Title checkbox - Similar to Geo Feed, may use iCheck - Use force: true or JavaScript to set checked state - validated via headed browser interaction on 2025-12-02"
+    },
+    "addAssetSource.createAndValidateButton": {
+      "id": "addAssetSource.createAndValidateButton",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: /Create.*Validate|Validate/i })",
+        "type": "role",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByText('Create & Validate', { exact: false })",
+          "type": "text",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-02T12:13:00Z",
+      "stale": false,
+      "notes": "Create & Validate button - validated via headed browser interaction on 2025-12-02"
+    },
+    "createHTMLAd.mapAssetsModal": {
+      "id": "createHTMLAd.mapAssetsModal",
+      "feature": "ad-creation",
+      "primarySelector": {
+        "selector": "page.locator('text=\"Map Assets with Asset Source Columns\"').or(page.locator('[role=\"dialog\"]').filter({ hasText: /Map Assets with Asset Source Columns/i }))",
+        "type": "text-and-role",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('h2, h3, h4').filter({ hasText: /Map Assets/i })",
+          "type": "heading-filter",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-05T08:00:00Z",
+      "stale": false,
+      "notes": "Map Assets with Asset Source Columns modal dialog - validated via user screenshots and code analysis"
+    },
+    "createHTMLAd.mapAssetsButton": {
+      "id": "createHTMLAd.mapAssetsButton",
+      "feature": "ad-creation",
+      "primarySelector": {
+        "selector": "page.locator('.svg-inline--fa.fa-chart-network').or(page.locator('svg.fa-chart-network').or(page.locator('[class*=\"chart-network\"]')))",
+        "type": "css-class",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('button').filter({ hasText: /Map Assets|Mapping/i })",
+          "type": "button-text-filter",
+          "confidence": 0.85
+        },
+        {
+          "selector": "page.locator('div').filter({ hasText: /Map Assets|Mapping/i })",
+          "type": "div-text-filter",
+          "confidence": 0.80
+        },
+        {
+          "selector": "page.locator('[aria-label*=\"Map\" i]')",
+          "type": "aria-label",
+          "confidence": 0.80
+        },
+        {
+          "selector": "page.locator('table').filter({ hasText: /Creative Name/i }).locator('button[aria-label*=\"settings\" i]').or(page.locator('table').filter({ hasText: /Creative Name/i }).locator('svg[class*=\"gear\"]'))",
+          "type": "gear-icon-in-table",
+          "confidence": 0.75
+        }
+      ],
+      "lastValidated": "2025-12-05T08:00:00Z",
+      "stale": false,
+      "notes": "Button/icon that opens Map Assets modal - chart-network icon or gear icon in asset source table - validated via user screenshots and code analysis"
+    },
+    "createHTMLAd.mapAssetsModalTable": {
+      "id": "createHTMLAd.mapAssetsModalTable",
+      "feature": "ad-creation",
+      "primarySelector": {
+        "selector": "page.locator('table').filter({ hasText: /Creative Master Asset/i })",
+        "type": "table-with-header-text",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('table').filter({ hasText: /Asset Source Column/i })",
+          "type": "table-with-header-text",
+          "confidence": 0.90
+        },
+        {
+          "selector": "page.locator('[role=\"dialog\"] table')",
+          "type": "role-dialog-table",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-05T08:00:00Z",
+      "stale": false,
+      "notes": "Table in Map Assets modal containing rows with Creative Master Asset and Asset Source Column - validated via user screenshots"
+    },
+    "createHTMLAd.assetRowByCreativeMasterAsset": {
+      "id": "createHTMLAd.assetRowByCreativeMasterAsset",
+      "feature": "ad-creation",
+      "primarySelector": {
+        "selector": "Find row where first cell (td or [role=\"gridcell\"]) contains Creative Master Asset name - iterate through rows, check first cell text content for exact match (case-insensitive)",
+        "type": "dynamic-row-location",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "rows.filter({ hasText: new RegExp(`^${assetName}$`, 'i') })",
+          "type": "row-text-filter",
+          "confidence": 0.85
+        },
+        {
+          "selector": "rows.filter({ hasText: new RegExp(assetName, 'i') })",
+          "type": "row-partial-text-filter",
+          "confidence": 0.80
+        }
+      ],
+      "lastValidated": "2025-12-05T08:00:00Z",
+      "stale": false,
+      "notes": "Dynamic locator pattern: Find table row by Creative Master Asset name (e.g., 'ProductImage', 'BrandLogo') - locates row by checking first cell text content - validated via user description and code implementation"
+    },
+    "createHTMLAd.assetSourceColumnDropdown": {
+      "id": "createHTMLAd.assetSourceColumnDropdown",
+      "feature": "ad-creation",
+      "primarySelector": {
+        "selector": "row.locator('td').nth(1).or(row.locator('[role=\"gridcell\"]').nth(1)).locator('select')",
+        "type": "scoped-select-in-second-cell",
+        "confidence": 0.90
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "secondCell.locator('[role=\"combobox\"]')",
+          "type": "combobox-in-second-cell",
+          "confidence": 0.85
+        },
+        {
+          "selector": "secondCell.locator('input[type=\"text\"]')",
+          "type": "text-input-in-second-cell",
+          "confidence": 0.85
+        },
+        {
+          "selector": "secondCell.locator('div[class*=\"select\"]')",
+          "type": "div-select-in-second-cell",
+          "confidence": 0.80
+        },
+        {
+          "selector": "secondCell.locator('button').filter({ hasText: /Select|--/i })",
+          "type": "button-select-in-second-cell",
+          "confidence": 0.75
+        },
+        {
+          "selector": "secondCell.locator('[class*=\"SelectBoxIt\"]')",
+          "type": "selectboxit-in-second-cell",
+          "confidence": 0.75
+        }
+      ],
+      "lastValidated": "2025-12-05T08:00:00Z",
+      "stale": false,
+      "notes": "Dynamic locator pattern: Find dropdown in Asset Source Column (second column) of a table row - dropdown is in second cell (index 1) - supports multiple dropdown types (select, combobox, input, div) - validated via user description and code implementation"
+    },
+    "addAssetSource.feedModeRadio": {
+      "id": "addAssetSource.feedModeRadio",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('#FeeddbType').first()",
+        "type": "id",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel('Feed', { exact: true })",
+          "type": "label",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-04T12:30:00Z",
+      "stale": false,
+      "notes": "Feed mode radio button - DO NOT use for Geo Feed scenarios. For Geo Feed, use feedTypeOption() directly. This radio button is used for verification after feedTypeOption() click. Validated via Geo Feed implementation."
+    },
+    "addAssetSource.uploadModeFileInput": {
+      "id": "addAssetSource.uploadModeFileInput",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('input[type=\"file\"]')",
+        "type": "file-input",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel('Upload File')",
+          "type": "label",
+          "confidence": 0.85
+        }
+      ],
+      "lastValidated": "2025-12-04T12:30:00Z",
+      "stale": false,
+      "notes": "File input for Upload mode - use setInputFiles() to upload file. After upload, service name gets auto-populated from CSV, so refill it with unique name. Validated via Upload mode implementation."
+    },
+    "addAssetSource.latitudeColumnInput": {
+      "id": "addAssetSource.latitudeColumnInput",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('#feedLatitudeColumn')",
+        "type": "id",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel('Latitude Column')",
+          "type": "label",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-04T12:30:00Z",
+      "stale": false,
+      "notes": "Latitude column input - enabled when Geo Feed is enabled. Check isEnabled() to verify state. Columns may not be visible on initial form (only on column mapping page). Validated via Geo Feed implementation."
+    },
+    "addAssetSource.longitudeColumnInput": {
+      "id": "addAssetSource.longitudeColumnInput",
+      "feature": "asset-source-management",
+      "primarySelector": {
+        "selector": "page.locator('#feedLongitudeColumn')",
+        "type": "id",
+        "confidence": 0.95
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel('Longitude Column')",
+          "type": "label",
+          "confidence": 0.90
+        }
+      ],
+      "lastValidated": "2025-12-04T12:30:00Z",
+      "stale": false,
+      "notes": "Longitude column input - enabled when Geo Feed is enabled. Check isEnabled() to verify state. Columns may not be visible on initial form (only on column mapping page). Validated via Geo Feed implementation."
+    }
+  }
+}
+

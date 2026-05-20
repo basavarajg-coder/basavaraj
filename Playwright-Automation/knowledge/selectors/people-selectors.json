@@ -1,0 +1,402 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-04T09:15:00Z",
+  "feature": "people",
+  "description": "Learned selectors for People section functionality - validated via headed browser interaction",
+  "selectors": {
+    "people.navigation.menuItem": {
+      "id": "people.navigation.menuItem",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('li:has-text(\"People\")').first()",
+        "type": "scoped-css",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByText('People').first()",
+          "type": "text",
+          "confidence": 0.85,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T08:30:00Z",
+      "stale": false,
+      "notes": "People menu item in left navigation - expands sub-menu when clicked. Validated via headed browser interaction. Use .first() to avoid strict mode violation when multiple 'People' text elements exist."
+    },
+    "people.navigation.subMenuLink": {
+      "id": "people.navigation.subMenuLink",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('a[href=\"/people/allpeople\"]')",
+        "type": "css",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByRole('link', { name: 'People' }).filter({ hasNot: page.locator('.fa-chevron-down') })",
+          "type": "role",
+          "confidence": 0.85,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T08:30:00Z",
+      "stale": false,
+      "notes": "People sub-menu link that navigates to People list page (/people/allpeople). Validated via headed browser interaction. Appears after clicking People menu item."
+    },
+    "people.navigation.generateAPIKeyLink": {
+      "id": "people.navigation.generateAPIKeyLink",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('a[href=\"/people/generatekey\"]')",
+        "type": "css",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByRole('link', { name: /generate.*api.*key/i })",
+          "type": "role",
+          "confidence": 0.90,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T08:30:00Z",
+      "stale": false,
+      "notes": "Generate API Key sub-menu link that navigates to Generate API Key page (/people/generatekey). Validated via headed browser interaction. Appears after clicking People menu item."
+    },
+    "people.navigation.addNewPersonLink": {
+      "id": "people.navigation.addNewPersonLink",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('a[href=\"/people/newperson\"]').first()",
+        "type": "css",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByRole('link', { name: /add.*new.*person/i }).first()",
+          "type": "role",
+          "confidence": 0.90,
+          "source": "headed-browser-discovery-2025-12-04"
+        },
+        {
+          "selector": "page.getByText('Add New Person').first()",
+          "type": "text",
+          "confidence": 0.85,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T08:34:00Z",
+      "stale": false,
+      "notes": "Add New Person link/button - can appear in navigation sub-menu or as button on People list page. Use .first() to avoid strict mode violation. Validated via headed browser interaction."
+    },
+    "people.list.userCards": {
+      "id": "people.list.userCards",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('[class*=\"card\"], [class*=\"person\"], [class*=\"user\"]').filter({ hasText: /account|organization|created/i })",
+        "type": "scoped-css",
+        "confidence": 0.90,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('text=/\\d+.*of.*\\d+.*people/i')",
+          "type": "text",
+          "confidence": 0.85,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T08:31:00Z",
+      "stale": false,
+      "notes": "User cards in People list page - card-based layout (not table). Cards contain user information (name, email, account count, organization, created date). Validated via headed browser interaction."
+    },
+    "people.form.emailInput": {
+      "id": "people.form.emailInput",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('input[name=\"email\"], input[id=\"email\"]')",
+        "type": "css",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel(/email/i)",
+          "type": "label",
+          "confidence": 0.90,
+          "source": "headed-browser-discovery-2025-12-04"
+        },
+        {
+          "selector": "page.getByRole('textbox', { name: /email/i })",
+          "type": "role",
+          "confidence": 0.85,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T08:41:00Z",
+      "stale": false,
+      "notes": "Email input field in Add New Person form. Required field. Validated via headed browser interaction. Uses name or id attribute for reliable selection."
+    },
+    "people.form.firstNameInput": {
+      "id": "people.form.firstNameInput",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('input[name=\"firstName\"], input[id=\"firstName\"]')",
+        "type": "css",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.getByLabel(/name/i).first()",
+          "type": "label",
+          "confidence": 0.85,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T08:41:00Z",
+      "stale": false,
+      "notes": "First name input field in Add New Person form. Required field. Validated via headed browser interaction."
+    },
+    "people.form.lastNameInput": {
+      "id": "people.form.lastNameInput",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('input[name=\"lastName\"], input[id=\"lastName\"]')",
+        "type": "css",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-04T08:41:00Z",
+      "stale": false,
+      "notes": "Last name input field in Add New Person form. Optional field. Validated via headed browser interaction."
+    },
+    "people.form.organizationDropdown": {
+      "id": "people.form.organizationDropdown",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('input[id*=\"react-select\"][aria-autocomplete=\"list\"]').first()",
+        "type": "scoped-css",
+        "confidence": 0.98,
+        "source": "test-execution-validation-2025-12-17"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('label:has-text(\"Search Organization\")').locator('..').locator('..').locator('input[aria-autocomplete=\"list\"]')",
+          "type": "scoped-css",
+          "confidence": 0.90,
+          "source": "test-execution-validation-2025-12-17"
+        }
+      ],
+      "interactionPattern": {
+        "steps": [
+          "1. Find all React Selects: page.locator('input[id*=\"react-select\"][aria-autocomplete=\"list\"]')",
+          "2. Use first React Select (index 0) - always organization",
+          "3. Click input with force: true to open dropdown",
+          "4. Wait 1500ms for dropdown to open",
+          "5. Type exact organization value: input.fill('IshanQA3')",
+          "6. Wait 1000ms for options to filter",
+          "7. Find matching option: page.locator('[class*=\"option\"]:visible, [role=\"option\"]:visible').filter({ hasText: new RegExp('IshanQA3', 'i') })",
+          "8. Click matching option, or first visible option as fallback",
+          "9. Wait 500ms for selection to be applied"
+        ],
+        "criticalNotes": [
+          "MUST open dropdown first before typing",
+          "First React Select is ALWAYS organization",
+          "Use force: true for clicks to bypass placeholder intercept",
+          "Wait times are critical: 1500ms open, 1000ms filter, 500ms apply"
+        ]
+      },
+      "lastValidated": "2025-12-17T12:00:00Z",
+      "stale": false,
+      "notes": "Organization React Select dropdown - WORKING PATTERN validated 2025-12-17. First React Select input is always organization. MUST open dropdown first, then type value, then select matching option. Pattern validated in Scenario 4 tests - 12/13 scenarios passed."
+    },
+    "people.form.roleDropdown": {
+      "id": "people.form.roleDropdown",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "Find by checking nearby labels for 'Role' text, or use last React Select if multiple exist",
+        "type": "dynamic-identification",
+        "confidence": 0.98,
+        "source": "test-execution-validation-2025-12-17"
+      },
+      "identificationStrategy": {
+        "step1": "Find all React Selects: page.locator('input[id*=\"react-select\"][aria-autocomplete=\"list\"]')",
+        "step2": "Loop through each React Select and check container for 'Role' label",
+        "step3": "If found by label, use that React Select",
+        "step4": "If not found, use last React Select (index: reactSelectCount - 1)"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('label:has-text(\"Select Default Role\")').locator('..').locator('..').locator('input[aria-autocomplete=\"list\"]')",
+          "type": "scoped-css",
+          "confidence": 0.90,
+          "source": "test-execution-validation-2025-12-17"
+        },
+        {
+          "selector": "page.locator('input[id*=\"react-select\"][aria-autocomplete=\"list\"]').nth(reactSelectCount - 1)",
+          "type": "scoped-css",
+          "confidence": 0.85,
+          "source": "test-execution-validation-2025-12-17"
+        }
+      ],
+      "interactionPattern": {
+        "steps": [
+          "1. Identify role dropdown by label or use last React Select",
+          "2. Click input with force: true to open dropdown",
+          "3. Wait 1500ms for dropdown to open",
+          "4. Wait 1000ms for options to appear",
+          "5. Find matching role option: page.locator('[class*=\"option\"]:visible, [role=\"option\"]:visible').filter({ hasText: new RegExp(role, 'i') })",
+          "6. If found, click matching option",
+          "7. If not found, find role-like options (Observer, Admin, User, etc.) and avoid organization names",
+          "8. Click selected option with force: true",
+          "9. Wait 500ms for selection to be applied"
+        ],
+        "multipleRoles": {
+          "supported": true,
+          "pattern": "Comma-separated roles: 'Retail admin, Admin'",
+          "behavior": "Observer stays selected (default), additional roles are added",
+          "skipObserver": "If Observer is only role, skip selection (already selected)"
+        },
+        "criticalNotes": [
+          "MUST open dropdown first before selecting",
+          "Identify by checking nearby labels for 'Role' text",
+          "Observer is selected by default - skip if Observer is only role",
+          "Supports multiple role selection - Observer stays, others are added",
+          "Use force: true for clicks to bypass placeholder intercept",
+          "Wait times are critical: 1500ms open, 1000ms filter, 500ms apply"
+        ]
+      },
+      "lastValidated": "2025-12-17T12:00:00Z",
+      "stale": false,
+      "notes": "Role React Select dropdown - WORKING PATTERN validated 2025-12-17. Identify by checking nearby labels for 'Role' text, or use last React Select. Observer is selected by default. Supports multiple role selection (comma-separated). Pattern validated in Scenario 4 tests - 12/13 scenarios passed."
+    },
+    "people.form.radioButtons": {
+      "id": "people.form.radioButtons",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('input[type=\"radio\"][name=\"radioButtons\"]')",
+        "type": "css",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-04T08:58:00Z",
+      "stale": false,
+      "notes": "Radio buttons in Add New Person form (e.g., account type selection). Usually first radio button is pre-selected. Validated via headed browser interaction."
+    },
+    "people.form.addPersonButton": {
+      "id": "people.form.addPersonButton",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: /add.*person/i })",
+        "type": "role",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('button:has-text(\"Add Person\")')",
+          "type": "css",
+          "confidence": 0.90,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T08:42:00Z",
+      "stale": false,
+      "notes": "Add Person button to submit form. Validated via headed browser interaction. Returns boolean indicating if form submitted (navigated away)."
+    },
+    "people.form.cancelButton": {
+      "id": "people.form.cancelButton",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: /cancel/i })",
+        "type": "role",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-04T08:41:00Z",
+      "stale": false,
+      "notes": "Cancel button in Add New Person form. Validated via headed browser interaction."
+    },
+    "people.generateAPIKey.generateButton": {
+      "id": "people.generateAPIKey.generateButton",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: /generate.*key/i })",
+        "type": "role",
+        "confidence": 0.95,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('button:has-text(\"Generate\")')",
+          "type": "css",
+          "confidence": 0.90,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T09:02:00Z",
+      "stale": false,
+      "notes": "Generate Key button on Generate API Key page. Clicking generates API key. Validated via headed browser interaction."
+    },
+    "people.generateAPIKey.apiKeyDisplay": {
+      "id": "people.generateAPIKey.apiKeyDisplay",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.locator('input[type=\"text\"], input[readonly], textarea')",
+        "type": "css",
+        "confidence": 0.85,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [
+        {
+          "selector": "page.locator('text=/[a-zA-Z0-9_-]{20,}/')",
+          "type": "text",
+          "confidence": 0.80,
+          "source": "headed-browser-discovery-2025-12-04"
+        }
+      ],
+      "lastValidated": "2025-12-04T09:06:00Z",
+      "stale": false,
+      "notes": "API key display field - appears after clicking Generate Key button. API keys are long alphanumeric strings (20+ characters). Validated via headed browser interaction."
+    },
+    "people.generateAPIKey.copyButton": {
+      "id": "people.generateAPIKey.copyButton",
+      "feature": "people",
+      "primarySelector": {
+        "selector": "page.getByRole('button', { name: /copy/i })",
+        "type": "role",
+        "confidence": 0.90,
+        "source": "headed-browser-discovery-2025-12-04"
+      },
+      "fallbackSelectors": [],
+      "lastValidated": "2025-12-04T09:02:00Z",
+      "stale": false,
+      "notes": "Copy button to copy API key to clipboard. May not always be visible. Validated via headed browser interaction."
+    }
+  },
+  "notes": [
+    "All selectors validated via headed browser interaction (--headed flag)",
+    "People section uses card-based layout for user list (not table)",
+    "React Select dropdowns require opening dropdown first, then selecting option",
+    "Organization dropdown: First React Select (index 0) - ALWAYS organization",
+    "Role dropdown: Identify by checking nearby labels for 'Role' text, or use last React Select",
+    "Role dropdown default: Observer is selected by default",
+    "Role dropdown supports multiple selection: Observer stays selected, additional roles are added",
+    "Form validation prevents submission when required fields are missing or invalid",
+    "Email format: vivekkumar.jha+<dynamic>@jivox.com",
+    "Default role: Observer (selected by default), Default organization: IshanQA3",
+    "Add New Person link can appear in navigation or as button on People list page - use .first() to avoid strict mode violation",
+    "Cross-browser validation recommended: Chromium, Firefox, WebKit",
+    "WORKING PATTERN validated 2025-12-17: See people-section-patterns.json and platform-knowledge/ui-patterns/react-select-dropdowns.md for detailed interaction pattern"
+  ]
+}
+

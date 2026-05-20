@@ -1,0 +1,11 @@
+{
+  "name": "jivox-test-automation",
+  "private": true,
+  "description": "Automation workspace root. Use npm scripts here or cd into a subfolder that has its own package.json.",
+  "scripts": {
+    "install:playwright": "npm install --prefix Playwright-Automation && npm run playwright:install --prefix Playwright-Automation",
+    "install:cypress": "npm install --prefix CypressAutomation",
+    "test:cucumber": "npm --prefix Playwright-Automation run test:cucumber",
+    "test:cucumber:headed": "npm --prefix Playwright-Automation run test:cucumber:headed"
+  }
+}

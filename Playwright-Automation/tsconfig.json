@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022", "DOM"],
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node", "@playwright/test", "@cucumber/cucumber"]
+  },
+  "include": [
+    "**/*.ts",
+    "playwright.config.ts",
+    ".config/cucumber.config.js",
+    "tests/features/**/*.feature",
+    "tests/step-definitions/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "reports/test-results",
+    "playwright-report",
+    "blob-report"
+  ]
+}

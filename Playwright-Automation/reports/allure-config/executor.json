@@ -1,0 +1,10 @@
+{
+  "buildName": "Local Build",
+  "buildUrl": "",
+  "reportUrl": "",
+  "reportName": "Allure Report",
+  "buildOrder": 0,
+  "name": "Local",
+  "type": "local",
+  "url": ""
+}

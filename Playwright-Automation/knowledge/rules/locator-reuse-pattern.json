@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-03T02:00:00Z",
+  "rules": [
+    {
+      "ruleName": "locator-reuse-before-creation",
+      "pattern": "MUST check existing locators BEFORE creating new ones",
+      "useCase": "Generator and Healer phases - creating or using locators",
+      "priority": "CRITICAL",
+      "enforcement": "MUST - STRICTLY ENFORCED",
+      "workflow": [
+        "Step 1: Check knowledge/selectors/<feature>-selectors.json for existing locator",
+        "Step 2: Check Page Object files (pages/<Feature>Page.ts) for existing locator property/method",
+        "Step 3: Check platform-knowledge/features/<feature>.md for documented selectors",
+        "Step 4: If locator exists → USE IT (MUST - NO EXCEPTIONS)",
+        "Step 5: If locator does NOT exist → Create new locator following priority order",
+        "Step 6: After creating new locator → Save to knowledge/selectors/ immediately (AUTOMATICALLY)"
+      ],
+      "forbidden": [
+        "Creating duplicate locators for the same element",
+        "Using different selectors for same element across different files",
+        "Not checking knowledge system before creating locator"
+      ],
+      "required": [
+        "Check knowledge/selectors/ files before creating locator",
+        "Check Page Object files before creating locator",
+        "Check platform-knowledge/features/ for documented selectors",
+        "Use existing locator if found",
+        "Save new locators to knowledge system immediately after discovery"
+      ],
+      "violationConsequences": [
+        "Creating duplicate locators = INVALID (must use existing one)",
+        "Using different selectors for same element = INVALID (must use consistent selector)",
+        "Not checking knowledge system before creating locator = INVALID (must check first)"
+      ],
+      "examples": [
+        "Before creating locator for 'Feed mode radio button': Check asset-source-selectors.json, check AddAssetSourcePage.ts, if found use existing, if not create new and save to knowledge"
+      ],
+      "source": "cursorrules-section-2A-locator-reuse-rule",
+      "lastValidated": "2025-12-03T02:00:00Z",
+      "stale": false,
+      "notes": "Critical rule added 2025-12-02: Prevents duplicate locators, ensures consistency across codebase"
+    }
+  ]
+}
+

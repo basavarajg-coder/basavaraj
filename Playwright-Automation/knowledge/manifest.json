@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-12-26T16:07:36.458Z",
+  "description": "Manifest file tracking all learned knowledge files in the learning system",
+  "selectors": [
+    "login-selectors.json",
+    "managing-accounts-selectors.json",
+    "asset-source-selectors.json",
+    "people-selectors.json",
+    "dashboard-selectors.json",
+    "template-creation-selectors.json"
+  ],
+  "rules": [
+    "framework-patterns.json",
+    "asset-source-patterns.json",
+    "discovery-script-workflow.json",
+    "locator-reuse-pattern.json",
+    "headed-mode-browser-interaction.json",
+    "chrome-first-testing-strategy.json",
+    "temp-file-locator-documentation.json",
+    "people-section-patterns.json"
+  ],
+  "templates": [],
+  "notes": "This file is automatically updated when new learned files are added. Do not manually edit.",
+  "files": [
+    "ads-selectors.json"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-11-30T17:45:00Z",
+  "feature": "framework",
+  "description": "Learned patterns and rules for framework-level functionality",
+  "rules": {
+    "tracingManagement": {
+      "name": "Tracing Management in Test Fixtures",
+      "description": "How to handle tracing when both playwright.config.ts and test fixtures manage tracing",
+      "problem": "Error: tracing.start: Tracing has been already started - occurs when both playwright.config.ts (trace: 'retain-on-failure' or 'on-first-retry') and test fixture try to start tracing",
+      "solution": {
+        "pattern": "Check if tracing is already started before attempting to start it",
+        "implementation": "Use try-catch around tracing.start() - if error contains 'already started', tracing is managed by config",
+        "code": "let tracingStartedByFixture = false;\ntry {\n  await page.context().tracing.start({ screenshots: true, snapshots: true });\n  tracingStartedByFixture = true;\n} catch (error: any) {\n  if (error?.message?.includes('already started')) {\n    tracingStartedByFixture = false; // Playwright config manages tracing\n  } else {\n    throw error; // Unexpected error\n  }\n}",
+        "cleanup": "Only stop tracing if fixture started it: if (tracingStartedByFixture) { await page.context().tracing.stop({ path }); }"
+      },
+      "bestPractice": "When playwright.config.ts has trace configured, let Playwright manage tracing lifecycle. Test fixture should only start/stop tracing if not already managed by config.",
+      "validated": true,
+      "validationDate": "2025-11-28",
+      "validationMethod": "error-fix"
+    }
+  },
+  "notes": [
+    "Tracing can be managed by playwright.config.ts (trace: 'retain-on-failure' or 'on-first-retry') OR by test fixtures, but not both",
+    "Always check if tracing is already started before attempting to start it in fixtures",
+    "Only stop tracing if the fixture started it - let Playwright handle stopping if config manages it",
+    "This pattern prevents 'tracing.start: Tracing has been already started' errors",
+    "waitForResponse should use flexible matching: wait for successful responses (200-299) or domain responses, not specific URL patterns - this is more reliable across different endpoints"
+  ],
+  "waitForResponsePattern": {
+    "name": "Flexible waitForResponse Pattern",
+    "description": "When waiting for responses after user actions (like login), use flexible matching instead of specific URL patterns",
+    "problem": "waitForResponse with specific URL patterns (e.g., 'login', 'auth', 'saml') can timeout if the actual response URL doesn't match the pattern",
+    "solution": {
+      "pattern": "Wait for any successful response (status 200-299) or any response from the domain",
+      "implementation": "Use flexible matching: (response.status() >= 200 && response.status() < 300) || response.url().includes('domain.com')",
+      "code": "const responsePromise = this.page.waitForResponse(\n  (response) => {\n    const status = response.status();\n    const url = response.url();\n    return (status >= 200 && status < 300) || url.includes('jivox.com');\n  },\n  { timeout: 15000 }\n).catch(() => null);",
+      "bestPractice": "Make waitForResponse non-blocking with .catch(() => null) - navigation might happen instead of a response"
+    },
+    "validated": true,
+    "validationDate": "2025-11-30",
+    "validationMethod": "test-fix"
+  }
+}
+
