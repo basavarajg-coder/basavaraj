@@ -7,6 +7,8 @@ Feature: Creating DaVinci Commerce Accounts
   So that advertisers can manage and execute retail media campaigns
 
   # Doc: https://docs.davincicommerce.ai/commerce-media-campaign-manager/Creating-DaVinci-Accounts
+  # Test plan: test-plans/commerce-media-campaign-manager/test-plan-creating-davinci-accounts.md
+  # Test cases: test-plans/commerce-media-campaign-manager/test-cases-creating-davinci-accounts.md
   # Account type on the form is labeled "Campaign Manager" (DaVinci Commerce advertiser account).
 
   Background:
@@ -14,7 +16,7 @@ Feature: Creating DaVinci Commerce Accounts
     When I enter valid email
     And I enter valid password
     And I click the Sign In button
-    And I scroll the page completely to reveal the Agree button
+    And I scroll the page completelyo reveal the Agree button
     And I click the Agree button
     Then I should be on the DaVinci Commerce platform home page
     And I open the DaVinci Commerce product "Commerce Content Studio"

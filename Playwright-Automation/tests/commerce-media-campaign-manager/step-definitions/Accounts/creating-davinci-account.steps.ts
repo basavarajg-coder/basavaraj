@@ -96,3 +96,8 @@ Given('I am on the Add New Account page for DaVinci Commerce', { timeout: 90000 
   await manage.navigateToAddNewAccountPage();
   await manage.verifyAddNewAccountFormVisible();
 });
+
+/** Manual test cases — see test-cases-creating-davinci-accounts.md */
+Given('manual test case {string} is pending automation', function (testCaseId: string) {
+  return `pending: ${testCaseId} — execute per test-cases-creating-davinci-accounts.md`;
+});
