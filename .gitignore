@@ -1,16 +1,179 @@
-# Playwright-only push (excludes legacy jivox monorepo with secrets/large files)
+# Large test data (>100MB — exceeds GitHub file limit)
+jivox-test-automation/7etargetingLog.csv
+jivox-test-automation/FinalTestCSV.csv
+
+# Legacy monorepo (local only — do not push; contains secrets and large files)
+jivox-test-automation/
+CypressAutomation/
+jivox-performance-testing/
+nanohttpd-projects/
+chatgpt-mcp-automation/
+
+jivox-test-automation/target/
+.idea/
+jivox-performance-testing/jivox-performance-testing.iml
+jivox-test-automation/automation.iml
+nanohttpd-projects/nanohttpd-ubuntu/nanohttpd-ubuntu.iml
+nanohttpd-projects/nanohttpd-ubuntu/target/
+nanohttpd-projects/prisma-mock/target/
+jivox-performance-testing/target/
+jivox-test-automation/.gitattributes
+jivox-test-automation/.gitignore
+.DS_Store
+CypressAutomation/node_modules
+CypressAutomation/cypress/cucumber-report
+CypressAutomation/cypress/screenshots/Demo1.feature
+CypressAutomation/cypress/cucumber-json
+CypressAutomation/cypress/screenshots/
+CypressAutomation/cypress/videos
+CypressAutomation/log
+CypressAutomation/results
+CypressAutomation/package-lock.json
+CypressAutomation/.vscode
+CypressAutomation/npm_install_debug.log
+
+
+
+-- playwright automation ------------
+
+
+# Playwright
+Playwright-Automation/.playwright-browsers/
 node_modules/
-.env
-.playwright-browsers/
 test-results/
-playwright-report/
-blob-report/
-playwright/.cache/
-playwright/.auth/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/test-artifacts/
+Notes.txt
+.env
+.vscode/
+
+# Learned Knowledge System (optional - uncomment if you want to exclude learned files from git)
+# Learned files can be committed to share knowledge across team, or gitignored if too large/frequent
+# /knowledge/**/*.json
+# !/knowledge/manifest.json
+# !/knowledge/LEARNED_SYSTEM_GUIDE.md
+
+# Build & Distribution
+dist/
+build/
+*.tsbuildinfo
+*.js.map
+*.d.ts.map
+
+# TypeScript
+*.tsbuildinfo
+
+# IDE & Editor Files
+.idea/
+*.swp
+*.swo
+*~
+
+# Package Manager
+#package-lock.json
+
+# Screenshots & Videos (if storing locally)
+screenshots/
+videos/
+*.png
+*.jpg
+*.jpeg
+*.gif
+# Uncomment if you want to ignore test screenshots:
+# test-results/**/*.png
+# test-results/**/*.jpg
+
+# Trace Files (large files)
+*.trace.zip
+trace/
+
+# CI/CD (if storing locally)
+.circleci/
+.github/workflows/*.local.yml
+
+.prettierignore
+
+Artifact_System_Example.md
+
+PROJECT_SETUP_SUMMARY.md
+
+.cursorrules_UPDATES.md
+
+KNOWLEDGE_SYSTEM_EXPLAINED.md
+
+SETUP_REVIEW_REPORT.md
+
+
+DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test artifacts
 test-artifacts/
+# Keep validation logs directory structure but ignore log files
+!test-artifacts/validation-logs/
+test-artifacts/validation-logs/*.json
+test-artifacts/validation-logs/*.txt
+
+# Allure Reports
 allure-results/
 allure-report/
+.allure/
+
+# Discovery scripts (temporary files - delete after discovery)
+tests/discovery/**/*.spec.ts
+
+# Temporary files
+*.tmp
+*.temp
+
+README_ENVIRONMENT_SETUP.md
+
+docs/
+
 .auth/
+
+# Authentication state files (contains sensitive cookies/session data)
 auth-states/
-*.log
-.DS_Store
+auth-states/**/*
+*.auth-state.json
+
+SPLIT_VERIFICATION.md
+
+DEMO_PRESENTATION.md
+
+inspect-column-fields.ts
+
+inspect-column-fields.spec.ts
+
+test-flexible-mapping.spec.ts
+
+inspect-column-fields.md
+INTEGRATION_PLAN.md
+
+Jenkinsfile
+
+dummy.txt
+
+PROJECT_DOCUMENTATION.md
+
+.github
+
+LEARNED_SYSTEM_GUIDE.md
+
+nanohttpd-projects/breezometerApp/target/
+nanohttpd-projects/nanohttpd-consentstring/target/
+nanohttpd-projects/nanohttpd-windows/target/
+
+chatgpt-mcp-automation/node_modules/
+chatgpt-mcp-automation/artifacts/
+chatgpt-mcp-automation/.env
+chatgpt-mcp-automation/Jenkinsfile
