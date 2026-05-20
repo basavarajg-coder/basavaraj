@@ -16,7 +16,7 @@ Feature: Creating DaVinci Commerce Accounts
     When I enter valid email
     And I enter valid password
     And I click the Sign In button
-    And I scroll the page completelyo reveal the Agree button
+    And I scroll the page completely to reveal the Agree button
     And I click the Agree button
     Then I should be on the DaVinci Commerce platform home page
     And I open the DaVinci Commerce product "Commerce Content Studio"
